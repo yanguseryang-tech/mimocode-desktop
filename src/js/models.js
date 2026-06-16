@@ -57,7 +57,7 @@ class ModelManager {
     constructor() {
         this.providers = PROVIDERS;
         this.currentProvider = localStorage.getItem('mimo-provider') || 'mimo';
-        this.currentModel = localStorage.getItem('mimo-model') || 'mimo-v2.5-pro';
+        this.currentModel = localStorage.getItem('mimo-model') || '';
         this.apiKeys = JSON.parse(localStorage.getItem('mimo-api-keys') || '{}');
         this.customBaseUrl = localStorage.getItem('mimo-custom-baseurl') || '';
         this.customModelsList = JSON.parse(localStorage.getItem('mimo-custom-models-list') || '[]');
