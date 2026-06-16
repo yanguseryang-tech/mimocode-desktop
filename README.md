@@ -152,6 +152,10 @@ npm run build
 - **API Key**：存储在 localStorage，不会上传到任何服务器
 - **IPC 通信**：使用 contextIsolation + contextBridge，无 nodeIntegration
 
+## 作者
+
+**杨羡瑜** - *开发者*
+
 ## 许可证
 
 MIT License
