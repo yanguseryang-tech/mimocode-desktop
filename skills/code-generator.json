@@ -1,0 +1,87 @@
+{
+  "name": "code-generator",
+  "version": "1.0.0",
+  "description": "代码生成技能，帮助快速生成代码模板和函数",
+  "author": "MiMo Team",
+  "category": "development",
+  "tags": ["code", "generator", "template", "boilerplate"],
+  "actions": [
+    {
+      "name": "generate-function",
+      "description": "生成函数",
+      "parameters": {
+        "description": {
+          "type": "string",
+          "required": true,
+          "description": "函数功能描述"
+        },
+        "language": {
+          "type": "string",
+          "required": true,
+          "description": "编程语言"
+        },
+        "parameters": {
+          "type": "string",
+          "required": false,
+          "description": "函数参数"
+        }
+      },
+      "type": "prompt",
+      "template": "请用 {{language}} 编写一个函数，要求：\n\n功能：{{description}}\n{{#if parameters}}参数：{{parameters}}{{/if}}\n\n请提供：\n1. 完整的函数代码\n2. 函数说明文档\n3. 使用示例"
+    },
+    {
+      "name": "generate-class",
+      "description": "生成类",
+      "parameters": {
+        "description": {
+          "type": "string",
+          "required": true,
+          "description": "类功能描述"
+        },
+        "language": {
+          "type": "string",
+          "required": true,
+          "description": "编程语言"
+        }
+      },
+      "type": "prompt",
+      "template": "请用 {{language}} 编写一个类，要求：\n\n功能：{{description}}\n\n请提供：\n1. 完整的类代码\n2. 属性和方法说明\n3. 使用示例"
+    },
+    {
+      "name": "generate-api",
+      "description": "生成API接口",
+      "parameters": {
+        "description": {
+          "type": "string",
+          "required": true,
+          "description": "API功能描述"
+        },
+        "framework": {
+          "type": "string",
+          "required": true,
+          "description": "框架（如Express、Flask等）"
+        }
+      },
+      "type": "prompt",
+      "template": "请用 {{framework}} 编写一个API接口，要求：\n\n功能：{{description}}\n\n请提供：\n1. 完整的路由代码\n2. 请求/响应格式\n3. 错误处理\n4. 使用示例"
+    },
+    {
+      "name": "generate-test",
+      "description": "生成单元测试",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "要测试的代码"
+        },
+        "framework": {
+          "type": "string",
+          "required": false,
+          "description": "测试框架（如Jest、Pytest等）"
+        }
+      },
+      "type": "prompt",
+      "template": "请为以下代码编写单元测试：\n\n{{code}}\n\n{{#if framework}}使用 {{framework}} 测试框架{{/if}}\n\n请提供：\n1. 完整的测试代码\n2. 测试用例说明\n3. 边界情况测试"
+    }
+  ]
+}

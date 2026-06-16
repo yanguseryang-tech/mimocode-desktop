@@ -1,0 +1,41 @@
+{
+  "name": "code-review",
+  "version": "1.0.0",
+  "description": "代码审查技能，帮助检查代码质量、安全性和最佳实践",
+  "author": "MiMo Team",
+  "category": "development",
+  "tags": ["code", "review", "quality", "security"],
+  "actions": [
+    {
+      "name": "review",
+      "description": "审查代码质量",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "要审查的代码"
+        },
+        "language": {
+          "type": "string",
+          "required": false,
+          "description": "编程语言"
+        }
+      },
+      "type": "prompt",
+      "template": "请审查以下代码，检查：\n1. 代码质量和可读性\n2. 潜在的bug\n3. 安全问题\n4. 性能问题\n5. 最佳实践\n\n代码：\n```{{language}}\n{{code}}\n```"
+    },
+    {
+      "name": "security-scan",
+      "description": "安全扫描",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "要扫描的代码"
+        }
+      },
+      "type": "prompt",
+      "template": "请对以下代码进行安全扫描，检查：\n1. SQL注入风险\n2. XSS漏洞\n3. 敏感信息泄露\n4. 不安全的依赖\n5. 权限问题\n\n代码：\n{{code}}"
+    }
+  ]
+}

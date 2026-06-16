@@ -1,0 +1,69 @@
+{
+  "name": "doc-generator",
+  "version": "1.0.0",
+  "description": "文档生成技能，帮助生成项目文档、API文档、README等",
+  "author": "MiMo Team",
+  "category": "documentation",
+  "tags": ["documentation", "readme", "api-docs"],
+  "actions": [
+    {
+      "name": "readme",
+      "description": "生成 README 文档",
+      "parameters": {
+        "projectName": {
+          "type": "string",
+          "required": true,
+          "description": "项目名称"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "description": "项目描述"
+        },
+        "features": {
+          "type": "string",
+          "required": false,
+          "description": "功能列表"
+        }
+      },
+      "type": "prompt",
+      "template": "请为项目 \"{{projectName}}\" 生成一个专业的 README.md 文档。\n\n项目描述：{{description}}\n{{#if features}}功能列表：{{features}}{{/if}}\n\n请包含：\n1. 项目简介\n2. 功能特性\n3. 安装说明\n4. 使用方法\n5. API 文档（如有）\n6. 配置说明\n7. 贡献指南\n8. 许可证"
+    },
+    {
+      "name": "api-docs",
+      "description": "生成 API 文档",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "API 代码"
+        },
+        "language": {
+          "type": "string",
+          "required": false,
+          "description": "编程语言"
+        }
+      },
+      "type": "prompt",
+      "template": "请为以下 API 代码生成文档：\n\n```{{language}}\n{{code}}\n```\n\n请提供：\n1. API 概述\n2. 每个端点的详细说明\n3. 请求/响应格式\n4. 错误代码说明\n5. 使用示例"
+    },
+    {
+      "name": "changelog",
+      "description": "生成更新日志",
+      "parameters": {
+        "version": {
+          "type": "string",
+          "required": true,
+          "description": "版本号"
+        },
+        "changes": {
+          "type": "string",
+          "required": true,
+          "description": "变更内容"
+        }
+      },
+      "type": "prompt",
+      "template": "请为版本 {{version}} 生成更新日志。\n\n变更内容：{{changes}}\n\n请使用 Keep a Changelog 格式，包含：\n1. 新增功能 (Added)\n2. 变更 (Changed)\n3. 弃用 (Deprecated)\n4. 移除 (Removed)\n5. 修复 (Fixed)\n6. 安全 (Security)"
+    }
+  ]
+}

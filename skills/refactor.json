@@ -1,0 +1,51 @@
+{
+  "name": "refactor",
+  "version": "1.0.0",
+  "description": "代码重构技能，帮助改进代码结构和设计模式",
+  "author": "MiMo Team",
+  "category": "development",
+  "tags": ["refactor", "design-pattern", "clean-code"],
+  "actions": [
+    {
+      "name": "refactor",
+      "description": "重构代码",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "要重构的代码"
+        },
+        "language": {
+          "type": "string",
+          "required": false,
+          "description": "编程语言"
+        },
+        "goal": {
+          "type": "string",
+          "required": false,
+          "description": "重构目标"
+        }
+      },
+      "type": "prompt",
+      "template": "请重构以下代码：\n\n```{{language}}\n{{code}}\n```\n\n{{#if goal}}重构目标：{{goal}}{{/if}}\n\n请提供：\n1. 当前代码的问题分析\n2. 重构方案\n3. 重构后的完整代码\n4. 改进点说明"
+    },
+    {
+      "name": "extract-function",
+      "description": "提取函数",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true,
+          "description": "要提取函数的代码"
+        },
+        "language": {
+          "type": "string",
+          "required": false,
+          "description": "编程语言"
+        }
+      },
+      "type": "prompt",
+      "template": "请分析以下代码，提取可复用的函数：\n\n```{{language}}\n{{code}}\n```\n\n请提供：\n1. 可提取的函数列表\n2. 每个函数的签名和说明\n3. 重构后的完整代码"
+    }
+  ]
+}

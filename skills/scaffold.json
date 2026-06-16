@@ -1,0 +1,56 @@
+{
+  "name": "scaffold",
+  "version": "1.0.0",
+  "description": "项目脚手架技能，帮助快速创建项目结构和模板代码",
+  "author": "MiMo Team",
+  "category": "development",
+  "tags": ["scaffold", "template", "boilerplate"],
+  "actions": [
+    {
+      "name": "project",
+      "description": "创建项目脚手架",
+      "parameters": {
+        "type": {
+          "type": "string",
+          "required": true,
+          "description": "项目类型 (web-api, cli, library, frontend, fullstack)"
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "description": "项目名称"
+        },
+        "language": {
+          "type": "string",
+          "required": true,
+          "description": "编程语言"
+        }
+      },
+      "type": "prompt",
+      "template": "请为我创建一个 {{type}} 类型的项目脚手架。\n\n项目名称：{{name}}\n编程语言：{{language}}\n\n请提供：\n1. 推荐的目录结构\n2. 每个文件的内容\n3. 依赖配置 (package.json / requirements.txt 等)\n4. 配置文件\n5. 示例代码"
+    },
+    {
+      "name": "component",
+      "description": "创建组件模板",
+      "parameters": {
+        "framework": {
+          "type": "string",
+          "required": true,
+          "description": "框架 (React, Vue, Angular)"
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "description": "组件名称"
+        },
+        "type": {
+          "type": "string",
+          "required": false,
+          "description": "组件类型 (functional, class, hook)"
+        }
+      },
+      "type": "prompt",
+      "template": "请创建一个 {{framework}} 组件。\n\n组件名称：{{name}}\n组件类型：{{type}}\n\n请提供：\n1. 组件代码\n2. 样式文件\n3. 测试文件\n4. 使用示例"
+    }
+  ]
+}
