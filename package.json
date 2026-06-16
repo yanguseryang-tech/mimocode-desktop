@@ -16,11 +16,11 @@
     "assistant",
     "electron"
   ],
-  "author": "MiMo Team",
+  "author": "杨羡瑜",
   "license": "MIT",
   "build": {
-    "appId": "com.mimocode.desktop",
-    "productName": "MiMo Code Desktop",
+    "appId": "com.codeassistant.desktop",
+    "productName": "Code Assistant Desktop",
     "directories": {
       "output": "dist"
     },
@@ -47,7 +47,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "MiMo Code Desktop",
+      "shortcutName": "Code Assistant Desktop",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico"

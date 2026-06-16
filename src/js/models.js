@@ -1,12 +1,11 @@
 const PROVIDERS = {
     mimo: {
         id: 'mimo',
-        name: 'MiMo (小米)',
-        baseUrl: 'https://token-plan-cn.xiaomimimo.com/v1',
+        name: '自定义 API',
+        baseUrl: '',
         needsKey: true,
         models: [
-            { id: 'mimo-v2.5-pro', name: 'MiMo V2.5 Pro', desc: '高级推理模型' },
-            { id: 'mimo-v2.5', name: 'MiMo V2.5', desc: '标准模型' }
+            { id: '', name: '默认模型', desc: '自定义模型' }
         ]
     },
     openai: {

@@ -106,8 +106,8 @@ async function openFile() {
 function showAbout() {
     dialog.showMessageBox(mainWindow, {
         type: 'info',
-        title: '关于 MiMo Code',
-        message: 'MiMo Code Desktop',
+        title: '关于 Code Assistant',
+        message: 'Code Assistant Desktop',
         detail: 'AI-Powered Coding Assistant\nVersion 1.0.0\n\n© 2024 MiMo Team'
     });
 }

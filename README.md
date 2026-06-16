@@ -1,4 +1,4 @@
-# MiMo Code Desktop
+# Code Assistant Desktop
 
 AI 驱动的编程助手桌面应用，支持多模型、多模态交互和技能系统。
 
@@ -8,7 +8,7 @@ AI 驱动的编程助手桌面应用，支持多模型、多模态交互和技�
 
 ## 功能特性
 
-- **多模型支持** - MiMo Auto / OpenAI GPT-4o / Ollama 本地模型
+- **多模型支持** - 自定义 API / OpenAI GPT-4o / Ollama 本地模型
 - **完整多模态** - 图片/文件/代码处理
 - **技能系统** - 类似 Codex 的 skill 机制
 - **文件管理** - 浏览、编辑项目文件
@@ -40,17 +40,19 @@ npm run dev
 
 启动应用后，点击左下角 ⚙️ 按钮进入设置：
 
-1. **MiMo API Key** - 推荐使用 [OpenRouter](https://openrouter.ai/keys) 获取 API Key
-2. **MiMo Base URL** - 默认 `https://openrouter.ai/api/v1`
-3. **MiMo Model** - 默认 `openrouter/auto`（自动路由到最佳模型）
+1. **API Key** - 推荐使用 [OpenRouter](https://openrouter.ai/keys) 获取 API Key
+2. **API Base URL** - 请在设置中配置你的 API 地址
+3. **Model** - 默认 `default-model`（请在设置中配置）
 
 ### 模型选择
 
 | 模型 | 说明 | 需要 |
 |------|------|------|
-| MiMo Auto | OpenRouter 自动路由 | OpenRouter API Key |
+| 自定义 API | 自定义推理端点 | API Key + Base URL |
 | OpenAI GPT-4o | OpenAI 官方模型 | OpenAI API Key |
+| DeepSeek | DeepSeek 模型 | DeepSeek API Key |
 | Ollama | 本地模型 | Ollama 服务 |
+| 自定义 | OpenAI 兼容的任意 API | API Key + Base URL |
 
 ## 项目结构
 
@@ -80,13 +82,14 @@ mimocode-desktop/
 | code-explain | 代码解释和调试帮助 |
 | doc-generator | 文档生成，README、API 文档等 |
 | refactor | 代码重构建议 |
+| scaffold | 项目脚手架生成 |
 
 ## 安装技能
 
 ### 从 npm 安装
 
 ```bash
-npm install mimocode-skill-xxx
+npm install code-assistant-skill-xxx
 ```
 
 ### 从 Git 安装
@@ -134,13 +137,20 @@ git clone https://github.com/xxx/skill.git plugins/skill-name
 - **前端**: HTML5 + CSS3 + JavaScript
 - **桌面**: Electron
 - **后端**: Node.js + Express
-- **模型**: OpenAI API / Ollama
+- **模型**: OpenAI API / Ollama / 自定义
 
 ### 构建
 
 ```bash
 npm run build
 ```
+
+## 安全说明
+
+- **代码执行**：仅在开发模式下可用，生产环境会禁用
+- **文件访问**：限制在当前工作区内
+- **API Key**：存储在 localStorage，不会上传到任何服务器
+- **IPC 通信**：使用 contextIsolation + contextBridge，无 nodeIntegration
 
 ## 许可证
 
